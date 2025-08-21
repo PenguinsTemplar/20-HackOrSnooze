@@ -1,4 +1,5 @@
-08/19/2025:
+Esitmated time: 5 hours
+08/19/2025: 
     I.  Read through the project
         a. took a coup of passes through it to get the jist
         b. it's essentially a news site with a user account to filter content
@@ -19,3 +20,6 @@
         a. addStory design
             i. must contain a title, author, and a url.
             ii. axios.post(https://hack-or-snooze-api.onrender.com/,[title,author,url])
+            iii. made the first function work as defined, needed the token, and had a lot of typos
+08/21/2025
+    I. Planning - UI form submit for 
