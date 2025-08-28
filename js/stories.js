@@ -25,6 +25,7 @@ function generateStoryMarkup(story) {
   const hostName = story.getHostName();
   const showFavoriteIcon = Boolean(currentUser);
   const isFavorite = currentUser ? currentUser.isFavorite(story) : false;
+  const isLoggedIn = Boolean(currentUser);
   const starIcon = isFavorite ? '★' : '☆'; // Solid star vs. outline star
   const delIcon = '&#128465;';
 
@@ -33,10 +34,10 @@ function generateStoryMarkup(story) {
       ${showFavoriteIcon ? `<span class="favorite-toggle">${starIcon}</span>` : ""}
       <a href="${story.url}" target="_blank" class="story-link">
         ${story.title}
-      </a>
-      <small class="story-hostname">(${hostName})</small>
+      <small class="story-hostname">(${hostName})</small></a>
+       ${isLoggedIn ? `<span class="del-icon"><b> ${delIcon}</b></span>` : ""}
       <small class="story-author">by ${story.author}</small>
-      <small class="story-user">posted by ${story.username}</small><span class="del-icon"><b>${delIcon}</b></span>
+      <small class="story-user">posted by ${story.username}</small>
     </li>
   `);
 }

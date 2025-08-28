@@ -4,10 +4,12 @@
   margin: 20px 5px;
 }
 
-.stories-list > li {
+.stories-list>li {
   color: gray;
   font-size: 0.8rem;
   margin: 10px 0;
+  border-bottom: 1px solid lightgray;
+  padding-bottom: .8rem;
 }
 
 #stories-loading-msg {
@@ -23,7 +25,7 @@
   color: black;
   font-size: 0.85rem;
   font-weight: normal;
-  margin: 18px 0;
+  margin: 18px 0px;
 }
 
 .story-link:hover {
@@ -31,9 +33,13 @@
 }
 
 .story-author {
-  margin-left: 2em;
+  color: green;
+  display: block;
+  margin-bottom: 3px;
 }
 
 .story-user {
+  color: orange;
   display: block;
+  margin-bottom: 3px;
 }

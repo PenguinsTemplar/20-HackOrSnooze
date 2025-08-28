@@ -4,11 +4,13 @@ nav {
   display: flex;
   background-color: #ff6600;
   align-items: center;
+  justify-content: center;
+  height: 3rem;
   padding: 5px 20px;
   border-radius: 3px 3px 0 0;
 }
 
-.navbar-brand {
+#nav-all {
   font-weight: bold;
 }
 
@@ -16,6 +18,18 @@ nav {
   font-size: 0.85rem;
   margin: 0 3px;
 }
+
+.navbar-brand .nav-link {
+  padding-right: 6px;
+  padding-right: 6px;
+  border-right: 2px solid black;
+}
+
+.navbar-brand.nav-link:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
 
 .nav-right {
   margin-left: auto;

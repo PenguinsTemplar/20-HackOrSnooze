@@ -123,12 +123,3 @@ function updateUIOnUserLogin() {
 
   putStoriesOnPage();
 }
-
-const test = function testDelAPI{
-  console.log(currentUser.loginToken)
-  axios.delete(`${BASE_URL}/stories/1d38a4f8-804f-4cb9-9c95-8e78e0e29d41`, {
-    headers: {
-      Authorization: `Bearer ${currentUser.loginToken}`
-    }
-  });
-}

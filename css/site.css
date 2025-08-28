@@ -3,6 +3,8 @@
 body {
   font-family: Arimo, sans-serif;
   margin: 8px 7.5vw;
+  background-image: radial-gradient(circle at center, #d6c5e5, hsl(224, 70%, 64%));
+
 }
 
 h1 {
@@ -33,6 +35,7 @@ a:hover {
 /* Site layout */
 
 /* This is the basic box that the main part of the page goes into */
+
 .container {
   display: flex;
   flex-direction: column;
@@ -53,7 +56,7 @@ form {
   margin: 8px 18px 0;
 }
 
-form > * {
+form>* {
   margin: 10px 0;
 }
 
@@ -80,7 +83,7 @@ form input:focus {
   box-shadow: 0 0 4px 1px darkgray;
 }
 
-form > button {
+form>button {
   width: 4rem;
   margin: 5px 0 15px 65px;
   border: none;
@@ -93,11 +96,11 @@ form > button {
   transition: all 0.15s;
 }
 
-form > button:hover {
+form>button:hover {
   background-color: dimgray;
 }
 
-form > hr {
+form>hr {
   margin: 0;
   border: 1px solid lightgray;
 }
