@@ -9,26 +9,38 @@ const $allStoriesList = $("#all-stories-list");
 
 const $loginForm = $("#login-form");
 const $signupForm = $("#signup-form");
+const $submitForm = $("#submit-form")
 
 const $navLogin = $("#nav-login");
 const $navUserProfile = $("#nav-user-profile");
 const $navLogOut = $("#nav-logout");
+const $navSubmit = $("#nav-submit");
+const $navFavorites = $("#nav-favorites")
+
+
+
 
 /** To make it easier for individual components to show just themselves, this
  * is a useful function that hides pretty much everything on the page. After
  * calling this, individual components can re-show just what they want.
  */
-
+console.log($submitForm)
 function hidePageComponents() {
   const components = [
     $allStoriesList,
     $loginForm,
     $signupForm,
+    $submitForm
   ];
   components.forEach(c => c.hide());
 }
 
 /** Overall function to kick off the app. */
+/** Having an issue with the logged in user not being preserved, modifying 
+ * function to resolve it.  seems like the update ui on current user was just running, needed
+ * to be in {} to run if it evalutated true.
+ * that was wrong.
+ */
 
 async function start() {
   console.debug("start");
@@ -38,7 +50,9 @@ async function start() {
   await getAndShowStoriesOnStart();
 
   // if we got a logged-in user
-  if (currentUser) updateUIOnUserLogin();
+  if (currentUser) {
+    updateUIOnUserLogin();
+  }
 }
 
 // Once the DOM is entirely loaded, begin the app
@@ -48,3 +62,4 @@ console.warn("HEY STUDENT: This program sends many debug messages to" +
   " seeing those helpful debug messages. In your browser console, click on" +
   " menu 'Default Levels' and add Verbose");
 $(start);
+

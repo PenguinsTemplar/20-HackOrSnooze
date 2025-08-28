@@ -25,9 +25,10 @@ class Story {
 
   getHostName() {
     // UNIMPLEMENTED: complete this function!
-    return "hostname.com";
+    return new URL(this.url).hostname;
   }
 }
+
 
 
 /******************************************************************************
@@ -73,28 +74,51 @@ class StoryList {
    * Returns the new Story instance
    */
 
-  async addStory( user, newStory) {
+  async addStory(user, newStory) {
     // UNIMPLEMENTED: complete this function!
     const token = user.loginToken;
     const response = await axios.post(`${BASE_URL}/stories`, {
       token,
-      story:{
+      story: {
         author: newStory.author,
         title: newStory.title,
         url: newStory.url
       },
-      });
-    
+    });
+
     const story = new Story(response.data.story);
     this.stories.unshift(story);
     user.ownStories.unshift(story);
 
     return story;
+  }
+  // remove story fuction
+
+
+  async removeStory(storyId) {
+    try {
+      // Step 1: Attempt to get the story to verify its existence
+      // This will throw a 404 error if it doesn't exist
+      await axios.get(`${BASE_URL}/stories/${storyId}`);
+
+      // Step 2: If the GET request succeeds, proceed with the DELETE request
+      await axios.delete(`${BASE_URL}/stories/${storyId}`, {
+        data: { token: currentUser.loginToken }
+      });
+      console.log(`Success! Story ${storyId} has been deleted.`);
+
+    } catch (error) {
+      if (error.response) {
+        // The request was made and the server responded with a status code
+        console.error(`Error deleting story: ${error.response.status} - ${error.response.statusText}`);
+      } else if (error.request) {
+        console.error('No response received:', error.request);
+      } else {
+        console.error('An error occurred:', error.message);
+      }
     }
-
+  }
 }
-
-
 /******************************************************************************
  * User: a user in the system (only used to represent the current user)
  */
@@ -106,13 +130,13 @@ class User {
    */
 
   constructor({
-                username,
-                name,
-                createdAt,
-                favorites = [],
-                ownStories = []
-              },
-              token) {
+    username,
+    name,
+    createdAt,
+    favorites = [],
+    ownStories = []
+  },
+    token) {
     this.username = username;
     this.name = name;
     this.createdAt = createdAt;
@@ -209,4 +233,25 @@ class User {
       return null;
     }
   }
+
+  /* Functions for favoriting/unfavoriting */
+  isFavorite(story) {
+    return this.favorites.some(s => s.storyId === story.storyId);
+  }
+
+
+  async addFavorite(story) {
+    await axios.post(`${BASE_URL}/users/${this.username}/favorites/${story.storyId}`, {
+      token: this.loginToken
+    });
+    this.favorites.push(story);
+  }
+
+  async removeFavorite(story) {
+    await axios.delete(`${BASE_URL}/users/${this.username}/favorites/${story.storyId}`, {
+      data: { token: this.loginToken }
+    });
+    this.favorites = this.favorites.filter(s => s.storyId !== story.storyId);
+  }
+
 }

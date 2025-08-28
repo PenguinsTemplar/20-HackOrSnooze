@@ -80,6 +80,13 @@ async function checkForRememberedUser() {
 
   // try to log in with these credentials (will be null if login failed)
   currentUser = await User.loginViaStoredCredentials(token, username);
+
+  if (!currentUser) {
+    localStorage.clear();
+    console.debug("Stored credentials failed, clearing storage")
+  }
+
+  return !!currentUser;
 }
 
 /** Sync current user information to localStorage.
@@ -113,4 +120,15 @@ function updateUIOnUserLogin() {
   $allStoriesList.show();
 
   updateNavOnLogin();
+
+  putStoriesOnPage();
+}
+
+const test = function testDelAPI{
+  console.log(currentUser.loginToken)
+  axios.delete(`${BASE_URL}/stories/1d38a4f8-804f-4cb9-9c95-8e78e0e29d41`, {
+    headers: {
+      Authorization: `Bearer ${currentUser.loginToken}`
+    }
+  });
 }
